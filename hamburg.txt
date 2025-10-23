@@ -1,0 +1,320 @@
+hamburg
+/* ======= HEADER ======= */
+.head-section {
+  font-family: gilroymedium;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.logo img {
+  max-height: 75px;
+  display: block;
+}
+
+/* NAVIGATION */
+.nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li a {
+  text-decoration: none;
+  color: black;
+  font-size: 16px;
+  border-radius: 4px;
+  padding: 5px 0;
+}
+
+.nav li a.active {
+  color: #05A93D;
+}
+
+/* DROPDOWN */
+.nav li.dropdown,
+.nav li.training-dropdown {
+  position: relative;
+}
+
+.nav li .dropdown-menu,
+.nav li .training-dropdown-menu {
+  display: none;
+  position: relative;
+  top: 100%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 4px;
+  min-width: 180px;
+  z-index: 1000;
+}
+
+.nav li.dropdown:hover .dropdown-menu,
+.nav li.training-dropdown:hover .training-dropdown-menu {
+  display: block;
+}
+
+.nav li .dropdown-menu li a,
+.nav li .training-dropdown-menu li a {
+  display: block;
+  padding: 10px 15px;
+  color: black;
+  text-align: left;
+}
+
+.nav li.training-dropdown .training-dropdown-menu li a .module-number {
+  color: #05A93D;
+  font-weight: 400;
+}
+/* 
+/* ======== HAMBURGER ======== */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 22px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #000;
+  border-radius: 2px;
+}
+
+/* ======== MOBILE RESPONSIVE ======== */
+@media (max-width: 640px) {
+  .head-section {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    display: none;
+    background: #fff;
+    padding: 10px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    position: absolute;
+    top: 65px;
+    left: 0;
+    z-index: 999;
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* Show menu when checkbox is checked */
+  .menu-toggle:checked+.hamburger+.nav ul {
+    display: flex;
+  }
+
+  .nav li {
+    width: 100%;
+    text-align: left;
+    padding-left: 20px;
+  }
+
+  .nav li a {
+    font-size: 16px;
+  }
+
+  /* Submenus for mobile */
+  .nav li .dropdown-menu,
+  .nav li .training-dropdown-menu {
+    position: relative;
+    box-shadow: none;
+    background: #f9f9f9;
+    display: none;
+    padding-left: 15px;
+    margin-top: 5px;
+    border-radius: 0;
+  }
+
+  /* =================== RESPONSIVE FOR MOBILE (≤640px) =================== */
+  @media (max-width: 640px) {
+
+    /* Header */
+    .head-section {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 15px 20px;
+      position: relative;
+    }
+
+    .nav ul {
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      display: none;
+      /* hide by default for hamburger */
+      background: #fff;
+      padding: 10px 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      position: absolute;
+      top: 65px;
+      left: 0;
+      z-index: 999;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .nav ul.show {
+      display: flex;
+    }
+
+    .nav li {
+      width: 100%;
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    .nav li a {
+      font-size: 16px;
+    }
+
+    /* Hamburger icon */
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 22px;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: #000;
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      height: 500px;
+      justify-content: center;
+      padding-right: 0;
+    }
+
+    .hero-text {
+      padding: 20px;
+      max-width: 90%;
+      padding-bottom: 80px;
+      text-align: center;
+    }
+
+    .hero-text h1 {
+      font-size: 32px;
+      margin-top: 80px;
+    }
+
+    .hero-text p {
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      font-size: 14px;
+    }
+
+    /* About section */
+    .container-row {
+      flex-direction: column;
+      gap: 30px;
+      padding: 50px 20px;
+    }
+
+    .leftphoto {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .rightside h1 {
+      font-size: 28px;
+      text-align: center;
+    }
+
+    .rightside p {
+      font-size: 14px;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    /* Training cards */
+    .trainings-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .training-card {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Module section */
+    .module-cards {
+      flex-direction: column;
+      gap: 20px;
+      margin: 0 10px;
+    }
+
+    .card {
+      max-width: 100%;
+    }
+
+    /* Contact section */
+    .contact-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .contact-forms,
+    .contact-info {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Footer */
+    .footer-nav ul {
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+
+    .social-icon {
+      justify-content: center;
+    }
+
+    .text-footer {
+      width: 100%;
+      padding: 20px;
+    }
+  }
+} */
